@@ -1,0 +1,108 @@
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url(bodoni-moda.woff2) format("woff2");
+  font-display: swap;
+}
+
+html {
+  touch-action: pinch-zoom;
+  overscroll-behavior: none;
+}
+
+body {
+  --edge: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font: 1rem/1.4 "Bodoni Moda", Didot, "Bodoni 72", serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100svh;
+  padding: max(0.5rem, env(safe-area-inset-bottom)) var(--edge);
+  overflow: hidden;
+}
+
+/* Black on white, and white wherever black foil passes behind: the text is turned white, then taken from what lies under it. */
+address {
+  filter: invert(1);
+  mix-blend-mode: difference;
+}
+
+@media (forced-colors: active) {
+  address {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+}
+
+/* The mark stands in the middle, sized by whichever side of the screen is short. */
+h1 {
+  grid-row: 2;
+  justify-self: center;
+  width: min(80%, 136svh);
+  margin: 0;
+}
+
+/* Real text for search engines and screen readers; the drawing is the visible mark. */
+h1 span {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  margin-bottom: 5%; /* as much as the accent stands out above, so the letters are centred */
+  fill: currentColor;
+  overflow: visible;
+}
+
+.hairline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: max(0.65px, 0.11vw);
+  vector-effect: non-scaling-stroke;
+}
+
+address {
+  display: flex;
+  grid-row: 3;
+  align-self: end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 2rem;
+  font-style: normal;
+}
+
+address a {
+  padding: 0.75rem 0;
+  color: inherit;
+  text-decoration: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+address a:hover,
+address a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* The balloons, behind everything. */
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
