@@ -1,0 +1,10 @@
+/* The same page on black; loaded after style.css. */
+body {
+  background: #000;
+  color: #fff;
+}
+
+/* White text needs no turning before it is taken from what lies under it. */
+address {
+  filter: none;
+}
